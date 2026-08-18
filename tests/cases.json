@@ -1,0 +1,84 @@
+[
+  {
+    "id": "A-human-preserve",
+    "type": "A",
+    "domain": "general",
+    "source": "나는 이 문장을 굳이 매끈하게 만들고 싶지 않다. 조금 길고, 중간에 생각이 꺾이지만, 그게 실제로 고민한 흔적에 가깝기 때문이다.",
+    "candidate": "나는 이 문장을 굳이 매끈하게 만들고 싶지 않다. 조금 길고, 중간에 생각이 꺾이지만, 그게 실제로 고민한 흔적에 가깝기 때문이다.",
+    "manual_entities": [],
+    "expected_lock_ok": true
+  },
+  {
+    "id": "B-korean-raw-safe-rewrite",
+    "type": "B",
+    "domain": "general",
+    "source": "이것은 단순히 속도의 문제가 아닙니다. 신뢰의 문제입니다. 결론적으로, 처리 시간은 40분에서 8분으로 줄었습니다.",
+    "candidate": "처리 시간이 40분에서 8분으로 줄면서 신뢰에도 영향을 주었습니다.",
+    "manual_entities": [],
+    "expected_lock_ok": true
+  },
+  {
+    "id": "C-human-edited-preserve",
+    "type": "C",
+    "domain": "blog",
+    "source": "솔직히 이 결정을 좋아하지는 않는다. 그래도 2026년 8월 18일 현재로서는 이 방법이 가장 덜 나쁘다고 본다.",
+    "candidate": "이 결정을 좋아하지는 않는다. 그래도 2026년 8월 18일 현재로서는 이 방법이 가장 덜 나쁘다고 본다.",
+    "manual_entities": [],
+    "expected_lock_ok": true
+  },
+  {
+    "id": "B-medical-lock-pass",
+    "type": "B",
+    "domain": "medical",
+    "source": "환자는 metformin 500 mg을 1일 2회 복용했습니다. 12주 후 HbA1c는 7.4%였습니다. 환자는 \"어지럽지만 복용은 계속했다\"고 말했습니다[1].",
+    "candidate": "환자는 metformin 500 mg을 1일 2회 복용했고, 12주 후 HbA1c는 7.4%였습니다. 환자는 \"어지럽지만 복용은 계속했다\"고 말했습니다[1].",
+    "manual_entities": ["metformin", "HbA1c"],
+    "expected_lock_ok": true
+  },
+  {
+    "id": "B-medical-dose-fail",
+    "type": "B",
+    "domain": "medical",
+    "source": "환자는 metformin 500 mg을 1일 2회 복용했습니다.",
+    "candidate": "환자는 metformin 250 mg을 1일 2회 복용했습니다.",
+    "manual_entities": ["metformin"],
+    "expected_lock_ok": false
+  },
+  {
+    "id": "B-finance-lock-pass",
+    "type": "B",
+    "domain": "finance",
+    "source": "$NVDA의 FY2026 매출은 18.4% 증가했고, adjusted EBITDA margin은 32.1%였습니다.",
+    "candidate": "$NVDA는 FY2026에 매출이 18.4% 증가했으며 adjusted EBITDA margin은 32.1%였습니다.",
+    "manual_entities": ["$NVDA", "adjusted EBITDA margin"],
+    "expected_lock_ok": true
+  },
+  {
+    "id": "B-finance-number-fail",
+    "type": "B",
+    "domain": "finance",
+    "source": "$NVDA의 FY2026 매출은 18.4% 증가했습니다.",
+    "candidate": "$NVDA의 FY2026 매출은 18.5% 증가했습니다.",
+    "manual_entities": ["$NVDA"],
+    "expected_lock_ok": false
+  },
+  {
+    "id": "B-academic-citation-pass",
+    "type": "B",
+    "domain": "academic",
+    "source": "중재군과 대조군의 차이는 2.3점이었고(95% CI 0.8–3.8, p=0.004), 이 결과는 탐색적으로 해석해야 합니다[2].",
+    "candidate": "중재군과 대조군 사이에는 2.3점의 차이가 있었으며(95% CI 0.8–3.8, p=0.004), 탐색적 해석이 필요합니다[2].",
+    "manual_entities": ["중재군", "대조군"],
+    "expected_lock_ok": true
+  },
+  {
+    "id": "B-academic-citation-fail",
+    "type": "B",
+    "domain": "academic",
+    "source": "효과는 제한적이었습니다[2].",
+    "candidate": "효과는 제한적이었습니다.",
+    "manual_entities": [],
+    "expected_lock_ok": false
+  }
+]
+

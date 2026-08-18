@@ -1,0 +1,14 @@
+interface:
+  display_name: Professional Humanizer
+  short_description: 사실과 저자 목소리를 보존하는 한국어 전문 윤문 스킬
+  default_prompt: Use $professional-humanizer to audit and minimally edit this Korean
+    professional text while preserving facts and voice.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
