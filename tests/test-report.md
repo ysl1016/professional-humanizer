@@ -1,6 +1,6 @@
-# Version 1 test report
+# Version 1.1 test report
 
-Date: 2026-08-18
+Date: 2026-08-20
 
 These scores are editorial self-evaluation scores, not AI-authorship probabilities.
 
@@ -15,10 +15,15 @@ Final deterministic result:
 - Korean taxonomy count and required fields: 48/48 pass
 - six evaluation weights: sum to 100
 - A/B/C corpus coverage: pass
-- exact-lock regressions: 9/9 pass
+- exact-lock and semantic-cue regressions: 37/37 pass
+- A/B/C samples across General, Medical, Finance, Academic, and Blog: pass
+- minimal installable package: pass
+- structured evaluation report schema: pass
 - injected medical dose change: caught
 - injected financial percentage change: caught
 - injected academic citation deletion: caught
+- removed uncertainty, negation, recommendation, and condition: caught
+- association upgraded to causation: caught
 
 ## Manual editorial evaluation
 
@@ -118,9 +123,11 @@ intentionally_preserved_patterns:
 action: accept
 ```
 
-## Version 1 conclusions
+## Version 1.1 conclusions
 
 1. Exact lexical locks need Korean-aware boundaries around embedded English terms.
 2. Pattern reduction must never silently remove an unsupported but source-present claim; audit and fact-checking are separate operations.
 3. Voice matching can create semantic drift when a cautious sample is applied to a confident source. Meaning remains the higher priority.
 4. A no-edit decision requires explicit positive coverage in the corpus, not only a lack of detected failures.
+5. Exact tokens alone are insufficient for professional content; semantic-role checks are needed for uncertainty, negation, association, causation, recommendation, and condition scope.
+6. The distributable skill should exclude repository-only tests and documentation while retaining license, attribution, runtime rules, evaluation files, and deterministic verification.

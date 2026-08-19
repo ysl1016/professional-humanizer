@@ -49,6 +49,46 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     ),
 }
 
+# These markers are compared by semantic role rather than exact wording. This
+# catches common high-risk drift (for example, association -> causation or
+# uncertainty -> certainty) while allowing surface-level paraphrases inside the
+# same role. It remains a guardrail, not a full semantic equivalence checker.
+SEMANTIC_CUE_PATTERNS: dict[str, re.Pattern[str]] = {
+    "negation": re.compile(
+        r"(?:아니(?:다|며|고|었|라고)|않(?:다|습|으며|고|았|는)|없(?:다|습|으며|고|었|는)|"
+        r"못(?:하|했|합|한다|하며|했다|하는)|금지(?:한|합|됐|됩|된다|되며)|"
+        r"\b(?:not|no|never|neither|without|cannot|can't|didn't|doesn't)\b)",
+        re.IGNORECASE,
+    ),
+    "possibility": re.compile(
+        r"(?:가능성(?:이|은|을)?\s*(?:있|낮|높)|수\s*(?:있|없)(?:다|습니다|으며|고)?|"
+        r"추정(?:된|할|하)|불확실|잠재적|"
+        r"\b(?:may|might|could|possibly|potentially|uncertain)\b)",
+        re.IGNORECASE,
+    ),
+    "association": re.compile(
+        r"(?:연관(?:되|성)|관련(?:되|성)|상관(?:관계|성)?|"
+        r"\b(?:associate(?:d|s|ion)?|correlat(?:e|ed|es|ion))\b)",
+        re.IGNORECASE,
+    ),
+    "causation": re.compile(
+        r"(?:원인(?:이|으로|이다|이었)|초래(?:하|했|된)|유발(?:하|했|된)|때문에|"
+        r"인해|결과로\s*발생|"
+        r"\b(?:cause(?:d|s)?|lead(?:s|ing)?\s+to|result(?:s|ed)?\s+in)\b)",
+        re.IGNORECASE,
+    ),
+    "recommendation": re.compile(
+        r"(?:권고(?:한|합|했|하|된|됩|됐|된다|되며)|권장(?:한|합|했|하|된|됩|됐|된다|되며)|고려해야|"
+        r"필요가\s*있|\b(?:recommend(?:ed|s|ation)?|should|is advised)\b)",
+        re.IGNORECASE,
+    ),
+    "condition": re.compile(
+        r"(?:경우에만|경우에는|경우라면|조건에서|조건하에|"
+        r"\b(?:if|unless|only when|provided that)\b)",
+        re.IGNORECASE,
+    ),
+}
+
 TRAILING_URL_PUNCTUATION = ".,;:!?)]}”’"
 
 
@@ -68,6 +108,17 @@ def extract_auto_locks(text: str) -> dict[str, Counter[str]]:
         values = [normalize_match(kind, match.group(0)) for match in pattern.finditer(text)]
         result[kind] = Counter(value for value in values if value)
     return result
+
+
+def extract_semantic_cues(text: str) -> Counter[str]:
+    """Count high-risk semantic roles without locking their exact phrasing."""
+    return Counter(
+        {
+            role: len(pattern.findall(text))
+            for role, pattern in SEMANTIC_CUE_PATTERNS.items()
+            if pattern.search(text)
+        }
+    )
 
 
 def load_entities(path: Path | None) -> list[str]:
@@ -100,8 +151,11 @@ def build_manifest(text: str, manual_entities: Iterable[str] = ()) -> dict[str, 
             {"type": "protected_entity", "text": entity, "count": text.count(entity)}
         )
 
+    for role, count in sorted(extract_semantic_cues(text).items()):
+        locks.append({"type": "semantic_cue", "text": role, "count": count})
+
     return {
-        "version": 1,
+        "version": 2,
         "source_sha256": sha256_text(text),
         "locks": locks,
     }
@@ -163,6 +217,26 @@ def verify_texts(
                         "text": value,
                         "expected_count": expected_count,
                         "actual_count": actual_count,
+                    }
+                )
+
+    expected_cues = counter_from_manifest(manifest, "semantic_cue")
+    # Version 1 manifests did not record semantic cues; keep them readable.
+    if expected_cues or manifest.get("version") == 2:
+        actual_cues = extract_semantic_cues(candidate)
+        for role in sorted(set(expected_cues) | set(actual_cues)):
+            if expected_cues[role] != actual_cues[role]:
+                failures.append(
+                    {
+                        "type": "semantic_cue_mismatch",
+                        "category": role,
+                        "expected_count": expected_cues[role],
+                        "actual_count": actual_cues[role],
+                        "message": (
+                            "A high-risk semantic role changed; review negation, "
+                            "uncertainty, association, causation, recommendation, "
+                            "or condition scope."
+                        ),
                     }
                 )
 

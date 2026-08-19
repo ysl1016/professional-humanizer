@@ -127,7 +127,7 @@ flag된 표현만 기계적으로 치환하지 마라. 필요한 범위의 문�
 
 ### 7. 자동·수동 검증을 수행하라
 
-파일 작업이 가능하면 `python3 scripts/verify_locks.py`로 exact lock을 비교하라. 이어서 의미, 사실, 목소리, 자연스러움, pattern 감소, 도메인 적합성을 평가하라.
+파일 작업이 가능하면 `python3 scripts/verify_locks.py`로 exact lock과 고위험 semantic cue를 비교하라. cue 검사는 부정, 가능성, 연관성, 인과, 권고, 조건의 역할 변화를 경고한다. 이어서 의미, 사실, 목소리, 자연스러움, pattern 감소, 도메인 적합성을 평가하라.
 
 ### 8. Critical failure를 처리하라
 
@@ -162,6 +162,8 @@ false positive로 판단한 표현은 필요할 때만 별도 표기하라. patt
 3. `보존 확인`: 숫자·인용·전문용어 또는 중요한 uncertainty의 보존 여부를 한 줄로 확인
 
 사용자가 최종 문안만 원하거나 다른 작업에 embedded된 경우 수정본만 반환하라. 변경이 필요 없으면 원문을 그대로 반환하고 과잉 수정을 피했다고 알리라.
+
+사용자가 JSON, API용 결과, 구조화된 평가 보고서를 요청하면 [eval/report.schema.json](eval/report.schema.json)을 따르라. 스키마에 맞추기 위해 근거 없는 점수나 pattern을 만들지 마라.
 
 ## 금지 사항
 
