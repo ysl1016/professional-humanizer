@@ -2,6 +2,8 @@
 
 Korean-first, voice-preserving AI writing editor for professional content.
 
+Current release line: **v1.1.x**
+
 Professional Humanizer does not try to make every sentence look “more human.” It detects observable artificial writing patterns, protects the source’s meaning and factual content, preserves the author’s voice, and edits only when the edit earns its place.
 
 > Detect artificial writing patterns. Preserve facts. Preserve meaning. Preserve the author’s voice. Edit only when necessary.
@@ -73,7 +75,20 @@ Every pattern defines an ID, name, description, severity, examples, false-positi
 
 ### ChatGPT / Codex personal skill
 
-Open the skill from the Skills directory and invoke it as `$professional-humanizer`. Recently added skills may require refreshing the Skills page before they appear.
+Open the skill from the Skills directory and invoke it as `$professional-humanizer`. Natural-language invocation is also enabled, but explicit invocation is preferable for high-stakes editing. Recently added skills may require refreshing the Skills page before they appear.
+
+### Installable ZIP
+
+Each successful GitHub Actions run produces a `professional-humanizer-skill` artifact containing a minimal installable ZIP. The archive has one root folder and excludes repository-only files such as tests, examples, and development documentation.
+
+Build the same deterministic package locally with:
+
+```bash
+python3 scripts/package_skill.py \
+  --output dist/professional-humanizer-v1.1.0.zip
+```
+
+Import the ZIP or its extracted `professional-humanizer` folder through the client's skill-management interface. Keep the root `SKILL.md`, `agents`, `rules`, `eval`, `voice`, `assets`, and `scripts` paths together.
 
 ### Agent Skills-compatible clients
 
@@ -238,7 +253,11 @@ python3 scripts/verify_locks.py verify source.txt rewrite.txt \
   --manifest locks.json
 ```
 
-The script compares numbers, dates, times, URLs, DOI, citations, tickers, direct quotations, and manually protected entities. It intentionally does not claim to solve semantic equivalence; the claim-level evaluation remains mandatory.
+The script compares numbers, dates, times, URLs, DOI, citations, tickers, direct quotations, and manually protected entities. Version 1.1 also compares high-risk semantic roles—negation, possibility, association, causation, recommendation, and condition—without requiring identical surface wording. It intentionally does not claim to solve semantic equivalence; the claim-level evaluation remains mandatory.
+
+### Structured reports
+
+When a caller requests JSON or API-ready output, the skill uses [`eval/report.schema.json`](eval/report.schema.json). The schema covers mode, domain, rewrite level, detected patterns, all six evaluation axes, critical failures, and the final accept/rewrite/preserve decision. It never includes an AI-authorship probability.
 
 ## Audit mode
 
@@ -338,12 +357,15 @@ Run all deterministic checks with:
 python3 scripts/run_tests.py
 ```
 
-The test runner validates the repository, verifies that all 48 Korean patterns have the required schema, checks evaluation weights, confirms A/B/C coverage, and runs exact-lock pass/fail regressions for medical, finance, and academic content.
+The test runner validates the repository, verifies that all 48 Korean patterns have the required schema, checks evaluation weights and structured-report fields, confirms A/B/C coverage, runs 37 lock regressions across all five domains, and verifies the installable package contents.
+
+GitHub Actions runs the same checks on every push and pull request, then uploads the minimal skill ZIP as a workflow artifact.
 
 ## Project structure
 
 ```text
 professional-humanizer/
+├── VERSION
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
@@ -363,21 +385,24 @@ professional-humanizer/
 │   ├── factual-integrity.md
 │   ├── voice-preservation.md
 │   ├── ai-patterns.md
-│   └── final-evaluation.md
+│   ├── final-evaluation.md
+│   └── report.schema.json
 ├── scripts/
 │   ├── verify_locks.py
+│   ├── package_skill.py
 │   ├── validate_project.py
 │   └── run_tests.py
 ├── tests/
 ├── examples/
-└── docs/reference-analysis.md
+├── docs/reference-analysis.md
+└── .github/workflows/ci.yml
 ```
 
 The core `SKILL.md` acts as a router. It loads only the relevant language, domain, voice, and evaluation files, which keeps the default context smaller and makes future domain extensions independent.
 
 ## Limitations
 
-- Exact-lock verification catches token changes, not all semantic drift. Human/model claim review is still required.
+- Exact-lock and semantic-cue verification catch protected-token and high-risk role changes, not full semantic equivalence. Claim-level review is still required.
 - Pattern evidence cannot establish AI authorship.
 - Very short writing samples do not support a high-confidence voice profile.
 - A source that is already ambiguous may remain ambiguous; the editor must not invent the intended meaning.

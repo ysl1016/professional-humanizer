@@ -1,0 +1,27 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run validation and regression tests
+        run: python3 scripts/run_tests.py
+      - name: Build installable skill archive
+        run: python3 scripts/package_skill.py --output dist/professional-humanizer.zip
+      - name: Upload installable skill archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: professional-humanizer-skill
+          path: dist/professional-humanizer.zip
+          if-no-files-found: error

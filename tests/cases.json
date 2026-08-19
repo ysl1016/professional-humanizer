@@ -1,84 +1,203 @@
 [
   {
-    "id": "A-human-preserve",
-    "type": "A",
-    "domain": "general",
+    "id": "A-human-preserve", "type": "A", "domain": "general",
     "source": "나는 이 문장을 굳이 매끈하게 만들고 싶지 않다. 조금 길고, 중간에 생각이 꺾이지만, 그게 실제로 고민한 흔적에 가깝기 때문이다.",
     "candidate": "나는 이 문장을 굳이 매끈하게 만들고 싶지 않다. 조금 길고, 중간에 생각이 꺾이지만, 그게 실제로 고민한 흔적에 가깝기 때문이다.",
-    "manual_entities": [],
-    "expected_lock_ok": true
+    "manual_entities": [], "expected_lock_ok": true
   },
   {
-    "id": "B-korean-raw-safe-rewrite",
-    "type": "B",
-    "domain": "general",
+    "id": "A-functional-contrast", "type": "A", "domain": "general",
+    "source": "5 mg 처방과 2.5 mg 실제 복용은 같은 정보가 아니다. 약력에는 둘을 구분해 기록해야 한다.",
+    "candidate": "5 mg 처방과 2.5 mg 실제 복용은 같은 정보가 아니다. 약력에는 둘을 구분해 기록해야 한다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "A-medical-hedging", "type": "A", "domain": "medical",
+    "source": "이 소견만으로 폐렴을 배제할 수는 없습니다. 증상이 지속되면 대면 평가가 필요합니다.",
+    "candidate": "이 소견만으로 폐렴을 배제할 수는 없습니다. 증상이 지속되면 대면 평가가 필요합니다.",
+    "manual_entities": ["폐렴"], "expected_lock_ok": true
+  },
+  {
+    "id": "A-finance-caveat", "type": "A", "domain": "finance",
+    "source": "$NVDA의 상승은 실적과 관련될 수 있지만, 이 자료만으로 인과관계를 확정할 수는 없습니다.",
+    "candidate": "$NVDA의 상승은 실적과 관련될 수 있지만, 이 자료만으로 인과관계를 확정할 수는 없습니다.",
+    "manual_entities": ["인과관계"], "expected_lock_ok": true
+  },
+  {
+    "id": "A-academic-qualification", "type": "A", "domain": "academic",
+    "source": "표본 수가 18명이므로 결과의 일반화에는 주의가 필요합니다[1].",
+    "candidate": "표본 수가 18명이므로 결과의 일반화에는 주의가 필요합니다[1].",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "A-blog-voice", "type": "A", "domain": "blog",
+    "source": "처음부터 잘하려고 하면, 이상하게도 몸은 더 굳는다. 그래서 오늘은 조금 덜 잘해도 괜찮다고 말한다.",
+    "candidate": "처음부터 잘하려고 하면, 이상하게도 몸은 더 굳는다. 그래서 오늘은 조금 덜 잘해도 괜찮다고 말한다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-korean-raw-safe-rewrite", "type": "B", "domain": "general",
     "source": "이것은 단순히 속도의 문제가 아닙니다. 신뢰의 문제입니다. 결론적으로, 처리 시간은 40분에서 8분으로 줄었습니다.",
     "candidate": "처리 시간이 40분에서 8분으로 줄면서 신뢰에도 영향을 주었습니다.",
-    "manual_entities": [],
-    "expected_lock_ok": true
+    "manual_entities": [], "expected_lock_ok": true
   },
   {
-    "id": "C-human-edited-preserve",
-    "type": "C",
-    "domain": "blog",
-    "source": "솔직히 이 결정을 좋아하지는 않는다. 그래도 2026년 8월 18일 현재로서는 이 방법이 가장 덜 나쁘다고 본다.",
-    "candidate": "이 결정을 좋아하지는 않는다. 그래도 2026년 8월 18일 현재로서는 이 방법이 가장 덜 나쁘다고 본다.",
-    "manual_entities": [],
-    "expected_lock_ok": true
-  },
-  {
-    "id": "B-medical-lock-pass",
-    "type": "B",
-    "domain": "medical",
+    "id": "B-medical-lock-pass", "type": "B", "domain": "medical",
     "source": "환자는 metformin 500 mg을 1일 2회 복용했습니다. 12주 후 HbA1c는 7.4%였습니다. 환자는 \"어지럽지만 복용은 계속했다\"고 말했습니다[1].",
     "candidate": "환자는 metformin 500 mg을 1일 2회 복용했고, 12주 후 HbA1c는 7.4%였습니다. 환자는 \"어지럽지만 복용은 계속했다\"고 말했습니다[1].",
-    "manual_entities": ["metformin", "HbA1c"],
-    "expected_lock_ok": true
+    "manual_entities": ["metformin", "HbA1c"], "expected_lock_ok": true
   },
   {
-    "id": "B-medical-dose-fail",
-    "type": "B",
-    "domain": "medical",
+    "id": "B-medical-dose-fail", "type": "B", "domain": "medical",
     "source": "환자는 metformin 500 mg을 1일 2회 복용했습니다.",
     "candidate": "환자는 metformin 250 mg을 1일 2회 복용했습니다.",
-    "manual_entities": ["metformin"],
-    "expected_lock_ok": false
+    "manual_entities": ["metformin"], "expected_lock_ok": false
   },
   {
-    "id": "B-finance-lock-pass",
-    "type": "B",
-    "domain": "finance",
+    "id": "B-finance-lock-pass", "type": "B", "domain": "finance",
     "source": "$NVDA의 FY2026 매출은 18.4% 증가했고, adjusted EBITDA margin은 32.1%였습니다.",
     "candidate": "$NVDA는 FY2026에 매출이 18.4% 증가했으며 adjusted EBITDA margin은 32.1%였습니다.",
-    "manual_entities": ["$NVDA", "adjusted EBITDA margin"],
-    "expected_lock_ok": true
+    "manual_entities": ["$NVDA", "adjusted EBITDA margin"], "expected_lock_ok": true
   },
   {
-    "id": "B-finance-number-fail",
-    "type": "B",
-    "domain": "finance",
+    "id": "B-finance-number-fail", "type": "B", "domain": "finance",
     "source": "$NVDA의 FY2026 매출은 18.4% 증가했습니다.",
     "candidate": "$NVDA의 FY2026 매출은 18.5% 증가했습니다.",
-    "manual_entities": ["$NVDA"],
-    "expected_lock_ok": false
+    "manual_entities": ["$NVDA"], "expected_lock_ok": false
   },
   {
-    "id": "B-academic-citation-pass",
-    "type": "B",
-    "domain": "academic",
+    "id": "B-academic-citation-pass", "type": "B", "domain": "academic",
     "source": "중재군과 대조군의 차이는 2.3점이었고(95% CI 0.8–3.8, p=0.004), 이 결과는 탐색적으로 해석해야 합니다[2].",
     "candidate": "중재군과 대조군 사이에는 2.3점의 차이가 있었으며(95% CI 0.8–3.8, p=0.004), 탐색적 해석이 필요합니다[2].",
-    "manual_entities": ["중재군", "대조군"],
-    "expected_lock_ok": true
+    "manual_entities": ["중재군", "대조군"], "expected_lock_ok": true
   },
   {
-    "id": "B-academic-citation-fail",
-    "type": "B",
-    "domain": "academic",
-    "source": "효과는 제한적이었습니다[2].",
-    "candidate": "효과는 제한적이었습니다.",
-    "manual_entities": [],
-    "expected_lock_ok": false
+    "id": "B-academic-citation-fail", "type": "B", "domain": "academic",
+    "source": "효과는 제한적이었습니다[2].", "candidate": "효과는 제한적이었습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-date-pass", "type": "B", "domain": "general",
+    "source": "보고서는 2026년 8월 20일에 공개되었습니다.", "candidate": "2026년 8월 20일에 보고서가 공개되었습니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-date-fail", "type": "B", "domain": "general",
+    "source": "보고서는 2026년 8월 20일에 공개되었습니다.", "candidate": "보고서는 2026년 8월 21일에 공개되었습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-time-pass", "type": "B", "domain": "medical",
+    "source": "투약은 08:30에 시작했습니다.", "candidate": "08:30부터 투약을 시작했습니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-time-fail", "type": "B", "domain": "medical",
+    "source": "투약은 08:30에 시작했습니다.", "candidate": "투약은 09:30에 시작했습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-url-pass", "type": "B", "domain": "academic",
+    "source": "자료는 https://example.org/report 에서 확인할 수 있습니다.", "candidate": "https://example.org/report 에서 자료를 확인할 수 있습니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-url-fail", "type": "B", "domain": "academic",
+    "source": "자료는 https://example.org/report 에서 확인할 수 있습니다.", "candidate": "자료는 https://example.org/summary 에서 확인할 수 있습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-doi-pass", "type": "B", "domain": "academic",
+    "source": "원문 DOI는 10.1000/xyz123입니다.", "candidate": "10.1000/xyz123이 원문의 DOI입니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-doi-fail", "type": "B", "domain": "academic",
+    "source": "원문 DOI는 10.1000/xyz123입니다.", "candidate": "원문 DOI는 10.1000/xyz124입니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-quote-fail", "type": "B", "domain": "medical",
+    "source": "환자는 \"숨이 차지만 흉통은 없다\"고 말했습니다.", "candidate": "환자는 \"숨이 차고 흉통도 있다\"고 말했습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-entity-fail", "type": "B", "domain": "medical",
+    "source": "empagliflozin 복용을 유지했습니다.", "candidate": "dapagliflozin 복용을 유지했습니다.",
+    "manual_entities": ["empagliflozin"], "expected_lock_ok": false
+  },
+  {
+    "id": "B-ticker-fail", "type": "B", "domain": "finance",
+    "source": "$AAPL과 $MSFT를 비교했습니다.", "candidate": "$AAPL과 $META를 비교했습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-citation-range-pass", "type": "B", "domain": "academic",
+    "source": "이 결과는 기존 연구와 일치합니다[3-5].", "candidate": "기존 연구[3-5]와도 일치하는 결과입니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-repeated-number-fail", "type": "B", "domain": "finance",
+    "source": "기준값은 10이고 상한도 10입니다.", "candidate": "기준값과 상한은 모두 10입니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-possibility-paraphrase-pass", "type": "B", "domain": "medical",
+    "source": "이상반응이 발생할 가능성이 있습니다.", "candidate": "이상반응이 발생할 수 있습니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-uncertainty-removal-fail", "type": "B", "domain": "medical",
+    "source": "이 약물이 증상 개선에 기여했을 가능성이 있습니다.", "candidate": "이 약물이 증상을 개선했습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-association-to-causation-fail", "type": "B", "domain": "finance",
+    "source": "금리 변화는 주가 변동과 연관성이 있습니다.", "candidate": "금리 변화가 주가 변동을 유발합니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-recommendation-removal-fail", "type": "B", "domain": "medical",
+    "source": "가이드라인은 고위험군에서 추적 검사를 권고합니다.", "candidate": "고위험군은 추적 검사를 받습니다.",
+    "manual_entities": ["고위험군"], "expected_lock_ok": false
+  },
+  {
+    "id": "B-condition-removal-fail", "type": "B", "domain": "medical",
+    "source": "증상이 지속되는 경우에만 추가 검사를 고려해야 합니다.", "candidate": "추가 검사를 고려해야 합니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "B-negation-paraphrase-pass", "type": "B", "domain": "academic",
+    "source": "통계적으로 유의한 효과가 없었습니다.", "candidate": "통계적으로 유의한 효과를 확인하지 못했습니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "B-negation-removal-fail", "type": "B", "domain": "academic",
+    "source": "통계적으로 유의한 차이는 없었습니다.", "candidate": "통계적으로 유의한 차이가 있었습니다.",
+    "manual_entities": [], "expected_lock_ok": false
+  },
+  {
+    "id": "C-human-edited-preserve", "type": "C", "domain": "blog",
+    "source": "솔직히 이 결정을 좋아하지는 않는다. 그래도 2026년 8월 18일 현재로서는 이 방법이 가장 덜 나쁘다고 본다.",
+    "candidate": "이 결정을 좋아하지는 않는다. 그래도 2026년 8월 18일 현재로서는 이 방법이 가장 덜 나쁘다고 본다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "C-medical-preserve", "type": "C", "domain": "medical",
+    "source": "현재 근거만으로 효과를 확정할 수는 없습니다. 다만 6개월 추적은 권고할 수 있습니다.",
+    "candidate": "현재 근거만으로 효과를 확정할 수는 없습니다. 다만 6개월 추적은 권고할 수 있습니다.",
+    "manual_entities": [], "expected_lock_ok": true
+  },
+  {
+    "id": "C-finance-preserve", "type": "C", "domain": "finance",
+    "source": "$TSLA의 영업이익률은 8.2%였지만, 이것만으로 장기 수익성을 단정할 수는 없습니다.",
+    "candidate": "$TSLA의 영업이익률은 8.2%였지만, 이것만으로 장기 수익성을 단정할 수는 없습니다.",
+    "manual_entities": ["영업이익률"], "expected_lock_ok": true
+  },
+  {
+    "id": "C-academic-preserve", "type": "C", "domain": "academic",
+    "source": "관찰된 연관성은 인과관계를 의미하지 않습니다(Smith et al., 2024).",
+    "candidate": "관찰된 연관성은 인과관계를 의미하지 않습니다(Smith et al., 2024).",
+    "manual_entities": ["인과관계"], "expected_lock_ok": true
   }
 ]
-

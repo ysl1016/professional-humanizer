@@ -87,3 +87,7 @@ evaluation:
 2. Run the full evaluation again, not only the failed check.
 3. If preservation and naturalness still conflict, return the protected source span unchanged.
 4. Never lower a fact or meaning threshold to improve style.
+
+## Machine-readable output
+
+사용자가 JSON 또는 API용 평가 결과를 요청하면 `report.schema.json`을 사용한다. Audit에서는 관찰된 pattern만 `detected_patterns`에 넣고, 편집 결과에서는 여섯 평가축과 critical-failure 판정을 모두 기록한다. 내부 추정만으로 누락된 값을 채우거나 AI 작성 확률을 추가하지 않는다.

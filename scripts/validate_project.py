@@ -15,7 +15,9 @@ REQUIRED_FILES = (
     "README.md",
     "LICENSE",
     "ATTRIBUTION.md",
+    "VERSION",
     "agents/openai.yaml",
+    ".github/workflows/ci.yml",
     "rules/universal.md",
     "rules/korean.md",
     "rules/english.md",
@@ -29,6 +31,7 @@ REQUIRED_FILES = (
     "eval/voice-preservation.md",
     "eval/ai-patterns.md",
     "eval/final-evaluation.md",
+    "eval/report.schema.json",
     "tests/cases.json",
     "tests/korean-ai-text.md",
     "tests/korean-human-text.md",
@@ -40,6 +43,7 @@ REQUIRED_FILES = (
     "examples/before-after-ko.md",
     "examples/before-after-en.md",
     "docs/reference-analysis.md",
+    "scripts/package_skill.py",
 )
 
 
@@ -119,6 +123,11 @@ def validate_tests() -> None:
     cases = json.loads((ROOT / "tests" / "cases.json").read_text(encoding="utf-8"))
     if not isinstance(cases, list) or not cases:
         fail("tests/cases.json must be a non-empty array")
+    if len(cases) < 30:
+        fail(f"Lock regression corpus must contain at least 30 cases: {len(cases)}")
+    ids = [case.get("id") for case in cases if isinstance(case, dict)]
+    if len(ids) != len(set(ids)):
+        fail("Test case IDs must be unique")
     present_types = {case.get("type") for case in cases if isinstance(case, dict)}
     if not {"A", "B", "C"}.issubset(present_types):
         fail(f"Test corpus must include A, B, and C samples: {present_types}")
@@ -127,6 +136,22 @@ def validate_tests() -> None:
         missing = required - set(case)
         if missing:
             fail(f"Test case {case.get('id', '<unknown>')} missing: {sorted(missing)}")
+
+
+def validate_report_schema() -> None:
+    schema = json.loads((ROOT / "eval" / "report.schema.json").read_text(encoding="utf-8"))
+    required = set(schema.get("required", []))
+    if required != {"mode", "domain", "level", "evaluation", "decision"}:
+        fail(f"Unexpected report schema requirements: {sorted(required)}")
+    evaluation = schema.get("properties", {}).get("evaluation", {})
+    axes = set(evaluation.get("required", []))
+    expected_axes = {
+        "semantic_preservation", "factual_integrity", "voice_preservation",
+        "naturalness", "ai_pattern_reduction", "domain_appropriateness",
+        "weighted_total", "critical_failure",
+    }
+    if axes != expected_axes:
+        fail(f"Evaluation schema axes do not match: {sorted(axes)}")
 
 
 def validate_metadata() -> None:
@@ -147,6 +172,7 @@ def main() -> None:
     validate_taxonomy()
     validate_weights()
     validate_tests()
+    validate_report_schema()
     validate_metadata()
     print("Professional Humanizer project validation passed")
 
